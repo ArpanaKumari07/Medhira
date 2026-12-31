@@ -1,0 +1,596 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   Medhira — Global Design System
+   Colours are "R G B" so Tailwind can add opacity.
+   The neutral scale runs from page (950) and card (900)
+   to text (100-600), and flips between themes.
+   ======================================== */
+@layer base {
+  :root {
+    color-scheme: light;
+    --ink: 21 26 22;
+    --primary: 28 107 76;
+    --primary-strong: 20 82 58;
+    --on-primary: 255 255 255;
+    --accent: 224 138 30;
+    --muted: 238 241 235;
+    --sidebar: 255 255 255;
+    --neutral-100: 24 29 24;
+    --neutral-200: 38 44 38;
+    --neutral-300: 54 61 53;
+    --neutral-400: 82 90 80;
+    --neutral-500: 101 108 98;
+    --neutral-600: 116 123 112;
+    --neutral-700: 211 214 202;
+    --neutral-800: 233 235 227;
+    --neutral-900: 255 255 255;
+    --neutral-950: 246 247 242;
+    --chart-1: 18 128 90;
+    --chart-2: 201 120 10;
+    --chart-3: 75 95 196;
+    --good: 21 128 61;
+    --fair: 180 83 9;
+    --poor: 220 38 38;
+    --chart-rest: 154 161 150;
+    --red-300: 153 27 27;
+    --red-400: 185 28 28;
+    --amber-300: 146 64 14;
+    --amber-400: 161 82 7;
+    --emerald-300: 6 95 70;
+    --emerald-400: 4 120 87;
+    --green-300: 22 101 52;
+    --green-400: 21 128 61;
+    --rose-300: 159 18 57;
+    --rose-400: 190 18 60;
+    --violet-300: 91 33 182;
+    --violet-400: 109 40 217;
+    --purple-300: 107 33 168;
+    --purple-400: 126 34 206;
+    --blue-300: 30 64 175;
+    --blue-400: 29 78 216;
+    --cyan-300: 21 94 117;
+    --cyan-400: 14 116 144;
+    --pink-300: 157 23 77;
+    --pink-400: 190 24 93;
+    --teal-300: 17 94 89;
+    --teal-400: 15 118 110;
+    --orange-300: 154 52 18;
+    --orange-400: 194 65 12;
+    --yellow-300: 133 77 14;
+    --yellow-400: 161 98 7;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --ink: 245 247 245;
+    --primary: 92 203 163;
+    --primary-strong: 114 224 181;
+    --on-primary: 9 32 23;
+    --accent: 242 176 76;
+    --muted: 32 42 35;
+    --sidebar: 23 30 25;
+    --neutral-100: 238 242 237;
+    --neutral-200: 223 229 223;
+    --neutral-300: 201 209 202;
+    --neutral-400: 163 173 166;
+    --neutral-500: 136 148 140;
+    --neutral-600: 120 131 123;
+    --neutral-700: 53 69 59;
+    --neutral-800: 41 54 46;
+    --neutral-900: 27 36 30;
+    --neutral-950: 16 21 18;
+    --chart-1: 53 168 129;
+    --chart-2: 192 127 31;
+    --chart-3: 127 143 230;
+    --good: 74 222 128;
+    --fair: 251 191 36;
+    --poor: 248 113 113;
+    --chart-rest: 107 118 110;
+    --red-300: 252 165 165;
+    --red-400: 248 113 113;
+    --amber-300: 252 211 77;
+    --amber-400: 251 191 36;
+    --emerald-300: 110 231 183;
+    --emerald-400: 52 211 153;
+    --green-300: 134 239 172;
+    --green-400: 74 222 128;
+    --rose-300: 253 164 175;
+    --rose-400: 251 113 133;
+    --violet-300: 196 181 253;
+    --violet-400: 167 139 250;
+    --purple-300: 216 180 254;
+    --purple-400: 192 132 252;
+    --blue-300: 147 197 253;
+    --blue-400: 96 165 250;
+    --cyan-300: 103 232 249;
+    --cyan-400: 34 211 238;
+    --pink-300: 249 168 212;
+    --pink-400: 244 114 182;
+    --teal-300: 94 234 212;
+    --teal-400: 45 212 191;
+    --orange-300: 253 186 116;
+    --orange-400: 251 146 60;
+    --yellow-300: 253 224 71;
+    --yellow-400: 250 204 21;
+  }
+
+  body {
+    @apply bg-neutral-950 text-neutral-300 font-sans antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+    text-wrap: balance;
+    letter-spacing: -0.012em;
+    word-spacing: 0.06em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Page entrance animation ── */
+.page-enter {
+  animation: pageEnter 0.4s ease-out both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Modal entrance ── */
+.modal-enter {
+  animation: modalEnter 0.2s ease-out both;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── Backdrop fade ── */
+.backdrop-enter {
+  animation: backdropFade 0.2s ease-out both;
+}
+
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── Skeleton shimmer loader ── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--ink) / 0.05) 25%,
+    rgb(var(--ink) / 0.08) 50%,
+    rgb(var(--ink) / 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.8s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+@keyframes skeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-line {
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--ink) / 0.06) 25%,
+    rgb(var(--ink) / 0.09) 50%,
+    rgb(var(--ink) / 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.8s ease-in-out infinite;
+}
+
+.skeleton-circle {
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--ink) / 0.06) 25%,
+    rgb(var(--ink) / 0.09) 50%,
+    rgb(var(--ink) / 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.8s ease-in-out infinite;
+}
+
+/* ── Focus-visible accessibility ring ── */
+*:focus-visible {
+  outline: 2px solid rgb(var(--primary) / 0.6);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgb(var(--primary) / 0.6);
+  outline-offset: 2px;
+}
+
+/* ── Smooth global scrollbar ── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--neutral-500) / 0.4) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgb(var(--neutral-500) / 0.4);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--neutral-500) / 0.7);
+}
+
+/* ── Tabs horizontal scroll (mobile) ── */
+.tabs-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ========================================
+   UserHoverCard — Discord-style popover
+   ======================================== */
+
+/* Entry animation */
+@keyframes hoverCardIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.user-hover-card {
+  animation: hoverCardIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: auto;
+  width: 300px;
+}
+
+.user-hover-card__inner {
+  background: rgb(var(--neutral-900));
+  border: 1px solid rgb(var(--ink) / 0.08);
+  border-radius: 16px;
+  box-shadow:
+    0 8px 32px rgb(0 0 0 / 0.2),
+    0 0 0 1px rgb(var(--ink) / 0.05);
+  overflow: hidden;
+}
+
+/* Banner / accent strip */
+.user-hover-card__banner {
+  height: 52px;
+  background: rgb(var(--primary));
+  position: relative;
+}
+
+/* Profile body below banner */
+.user-hover-card__body {
+  padding: 0 16px 16px;
+  position: relative;
+}
+
+/* Avatar container — overlaps banner */
+.user-hover-card__avatar-wrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3.5px solid rgb(var(--neutral-900));
+  margin-top: -28px;
+  margin-bottom: 10px;
+  position: relative;
+  box-shadow: 0 0 16px rgb(var(--ink) / 0.12);
+}
+
+.user-hover-card__avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.user-hover-card__avatar-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgb(var(--primary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-hover-card__avatar-fallback span {
+  color: rgb(var(--on-primary));
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Name */
+.user-hover-card__name {
+  font-size: 16px;
+  font-weight: 700;
+  color: rgb(var(--ink));
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+
+/* Bio */
+.user-hover-card__bio {
+  font-size: 12.5px;
+  color: rgb(var(--neutral-400));
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Divider */
+.user-hover-card__divider {
+  height: 1px;
+  background: rgb(var(--ink) / 0.08);
+  margin: 10px 0;
+}
+
+/* Joined date */
+.user-hover-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: rgb(var(--neutral-500));
+}
+
+.user-hover-card__meta svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* Skeleton loader */
+.user-hover-card__skeleton {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 16px;
+}
+
+.user-hover-card__skeleton-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, rgb(var(--neutral-800)) 25%, rgb(var(--neutral-700)) 50%, rgb(var(--neutral-800)) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.user-hover-card__skeleton-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.user-hover-card__skeleton-line {
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, rgb(var(--neutral-800)) 25%, rgb(var(--neutral-700)) 50%, rgb(var(--neutral-800)) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.user-hover-card__skeleton-line--name {
+  width: 55%;
+  height: 12px;
+}
+
+.user-hover-card__skeleton-line--bio {
+  width: 80%;
+}
+
+.user-hover-card__skeleton-line--date {
+  width: 45%;
+  margin-top: 4px;
+}
+
+/* Error state */
+.user-hover-card__error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 16px;
+  color: rgb(var(--neutral-500));
+  font-size: 13px;
+}
+
+.user-hover-card__error svg {
+  opacity: 0.5;
+}
+
+/* ========================================
+   Custom scrollbar — upload modal file list
+   ======================================== */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgb(var(--neutral-500) / 0.4);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--neutral-500) / 0.7);
+}
+
+/* Firefox */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--neutral-500) / 0.4) transparent;
+}
+
+/* ========================================
+   Surfaces
+   ======================================== */
+@layer components {
+  .surface {
+    @apply bg-neutral-900 border border-neutral-800 rounded-2xl shadow-card;
+  }
+
+  .dark .surface {
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.022), transparent 120px);
+  }
+
+  .lift {
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .lift:hover {
+    @apply border-primary/40 shadow-lift;
+    transform: translateY(-3px);
+  }
+
+  .icon-tile {
+    @apply inline-flex items-center justify-center shrink-0 w-11 h-11 rounded-xl text-primary bg-primary/10 border border-primary/15;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .icon-host:hover .icon-tile {
+    @apply bg-primary/[0.16] shadow-glow;
+  }
+
+  /* Card actions that appear on hover, on keyboard focus, and always on touch screens. */
+  .reveal {
+    @apply opacity-0 group-hover:opacity-100 focus-visible:opacity-100;
+  }
+}
+
+@media (hover: none) {
+  .reveal { opacity: 1; }
+}
+
+/* Soft mint light behind hero areas. */
+.ambient {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgb(var(--primary) / 0.16), transparent);
+  animation: ambientDrift 16s ease-in-out infinite alternate;
+}
+
+@keyframes ambientDrift {
+  to { transform: translate3d(4%, 6%, 0) scale(1.08); }
+}
+
+/* ========================================
+   Animated icons (components/common/AnimatedIcon.jsx)
+   Plays once when the nearest .icon-host is hovered or focused, or when
+   data-play is set. data-ambient repeats it slowly, with long rests.
+   ======================================== */
+.ai * { transform-box: fill-box; transform-origin: center; }
+
+.icon-host:is(:hover, :focus-visible) .ai [data-m],
+.ai[data-play] [data-m] {
+  animation: var(--kf) var(--t, 0.7s) var(--d, 0s) cubic-bezier(0.3, 0.8, 0.3, 1) both;
+}
+
+.ai[data-ambient] [data-m] {
+  animation: var(--kf-slow, var(--kf)) 5s calc(var(--d, 0s) + 1s) ease-in-out infinite;
+}
+
+.ai [data-m="tile"]  { --kf: aiTile; }
+.ai [data-m="page"]  { --kf: aiPage; }
+.ai [data-m="draw"]  { --kf: aiDraw; stroke-dasharray: 1; }
+.ai [data-m="flip"]  { --kf: aiFlip; }
+.ai [data-m="pulse"] { --kf: aiPulse; }
+.ai [data-m="spark"] { --kf: aiSpark; }
+.ai [data-m="unfold"] { --kf: aiUnfold; }
+.ai [data-m="meetL"] { --kf: aiMeetL; }
+.ai [data-m="meetR"] { --kf: aiMeetR; }
+.ai [data-m="nod"]   { --kf: aiNod; }
+.ai [data-m="ring"]  { --kf: aiRing; }
+.ai [data-m="up"]    { --kf: aiUp; }
+.ai [data-m="out"]   { --kf: aiOut; }
+.ai [data-m="ring"]  { transform-origin: 50% 0; }
+.ai [data-m="unfold"] { transform-origin: 50% 0; }
+
+@keyframes aiTile   { 0%, 100% { transform: none; } 45% { transform: scale(0.72); } }
+@keyframes aiPage   { 0%, 100% { transform: none; } 45% { transform: translate(2px, -2px) rotate(6deg); } }
+@keyframes aiDraw   { 0% { stroke-dashoffset: 1; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes aiFlip   { 0% { transform: none; } 60%, 100% { transform: rotateY(360deg); } }
+@keyframes aiPulse  { 0%, 50%, 100% { transform: none; } 25% { transform: scale(1.1); } 70% { transform: scale(1.05); } }
+@keyframes aiSpark  { 0%, 100% { opacity: 0; transform: scale(0.4); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes aiUnfold { 0% { transform: scaleY(0.15); opacity: 0.3; } 70%, 100% { transform: none; opacity: 1; } }
+@keyframes aiMeetL  { 0%, 100% { transform: none; } 45% { transform: translateX(1.6px); } }
+@keyframes aiMeetR  { 0%, 100% { transform: none; } 45% { transform: translateX(-1.6px); } }
+@keyframes aiNod    { 0%, 100% { transform: none; } 35% { transform: translateY(1.6px); } 65% { transform: translateY(-0.8px); } }
+@keyframes aiRing   { 0%, 100% { transform: none; } 20% { transform: rotate(13deg); } 45% { transform: rotate(-10deg); } 70% { transform: rotate(5deg); } }
+@keyframes aiUp     { 0%, 100% { transform: none; } 50% { transform: translateY(-3px); } }
+@keyframes aiOut    { 0%, 100% { transform: none; } 50% { transform: translateX(3px); } }
